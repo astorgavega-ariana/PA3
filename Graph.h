@@ -19,10 +19,22 @@ private:
 public:
     // TODO 1: make the adjacency array. Every vertex starts with no neighbors.
     Graph(int capacity) : adj_(nullptr), capacity_(capacity), numVertices_(0), numEdges_(0) {
+        for (int i = 0; i < capacity_; i++) {
+            adj_[i] = nullptr;
+        }
     }
 
     // TODO 2: free every node, every int it holds, and the adjacency array.
     ~Graph() {
+        for (int i = 0; i < numVertices_; i++) {
+            Node<int>* current = adj_[i];
+            while (current != nullptr) {
+                Node<int>* next = current->next;
+                delete current;
+                current = next;
+            }
+        }
+        delete[] adj_;
     }
 
     // Adds a vertex and returns its number. Returns -1 if the graph is full. GIVEN.
@@ -36,7 +48,9 @@ public:
 
     // TODO 3: is there an edge between a and b?
     bool hasEdge(int a, int b) const {
-        return false;
+        if ( a <0 || a >= numVertices_ || b < 0 || b >= numVertices_) {
+            return false;
+        }
     }
 
     // TODO 4: add an undirected edge between a and b.
