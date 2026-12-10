@@ -114,7 +114,7 @@ bool Network::load(const std::string& fileName) {
             splitFirst(rest, firstName, remaining);
             splitFirst(remaining, secondName, extra);
             int first = indexOf(firstName);
-            if (first != -1) {
+            if (first == -1) {
                 std::cout<< " Error: "<< firstName<< " is not in the network."<<std::endl;
                 return false;
             }
