@@ -127,6 +127,7 @@ bool Network::load(const std::string& fileName) {
                 std::cout<< " Error: bad friendship "<< firstName << " "<< secondName <<std::endl;
                 return false;
             }
+            graph_.addEdge(first, second);
         }
         else {
             std::cout<< "Error: unknown line "<< line << std::endl;
