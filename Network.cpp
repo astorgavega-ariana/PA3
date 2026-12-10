@@ -123,7 +123,7 @@ bool Network::load(const std::string& fileName) {
                 std::cout<<" Error: "<< secondName<< " is not in the network."<<std::endl;
                 return false;
             }
-            if (!extra.empty()) {
+            if (!extra.empty() || first == second || graph_.hasEdge(first, second)) {
                 std::cout<< " Error: bad friendship "<< firstName << " "<< secondName <<std::endl;
                 return false;
             }
