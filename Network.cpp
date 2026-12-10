@@ -145,6 +145,29 @@ bool Network::load(const std::string& fileName) {
 //   - Use Queue<int>. enqueue(new int(v)). Every pointer you dequeue, you delete.
 //   - Visit neighbors in the order neighbors() gives them.
 void Network::bfs(int start, int* parent, int* dist) const {
+    int n = graph_.numVertices();
+    for (int i = 0; i < n; i++) {
+        parent[i] = -1;
+        dist[i] = -1;
+    }
+    Queue<int> queue;
+    dist[start] = 0;
+    queue.enqueue(new int(start));
+    while (!queue.isEmpty()) {
+        int* currentpointer = queue.dequeue();
+        int current = *currentpointer;
+        delete currentpointer;
+        Node<int>* neighbor = graph_.neighbors(current);
+        while (neighbor != nullptr) {
+            int next = *(neighbor->data);
+            if (dist[next] == -1) {
+                dist[next] = dist[current] + 1;
+                parent[next] = current;
+                queue.enqueue(new int(next));
+            }
+            neighbor = neighbor->next;
+        }
+    }
 }
 
 // TODO 10: print how a and b are connected.
