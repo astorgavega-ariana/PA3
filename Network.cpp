@@ -106,7 +106,7 @@ bool Network::load(const std::string& fileName) {
             people_[vertex] = new Person(name, bio);
             index_[name] = vertex;
         }
-        else if (keyword == "FRIENDDS") {
+        else if (keyword == "FRIENDS") {
             std::string firstName;
             std::string remaining;
             std::string secondName;
