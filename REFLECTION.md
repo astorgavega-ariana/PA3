@@ -33,3 +33,49 @@ that ive been binge watching with my roommate recently! for the first question a
 For the 2nd question aka the friend suggestion I chose Stefan which gave me a friend suggestions of Damon, Bonnie, and Matt all having 1 mutual!
 For the friend groups in option 3 it returned: Group 1 (10): Elena, Stefan, Damon, Bonnie, Caroline, Matt, Tyler, Alaric, Jeremy, Vicki
 and Group 2 (8): Klaus, Rebekah, Elijah, Katherine, Kai, Jo, Enzo, Lexi.
+
+HASH REPORT
+
+for the sample text hash report:
+Choose: 5
+Names: 17
+Buckets: 23
+Load factor: 0.73913
+Bucket 0: ## Ava Eli
+Bucket 1: # Dani
+Bucket 5: # Jade
+Bucket 6: # Ivan
+Bucket 7: # Milo
+Bucket 8: # Priya
+Bucket 9: # Luz
+Bucket 11: ## Cruz Kai
+Bucket 15: ### Ben Fatima Gus
+Bucket 17: # Nia
+Bucket 18: # Quinn
+Bucket 21: ## Hana Omar
+Longest chain: 3
+
+for my network:
+Choose: 5
+Names: 18
+Buckets: 23
+Load factor: 0.782609
+Bucket 0: ## Klaus Lexi
+Bucket 1: # Damon
+Bucket 2: # Elijah
+Bucket 7: #### Elena Tyler Alaric Katherine
+Bucket 8: ## Bonnie Jeremy
+Bucket 11: # Kai
+Bucket 12: ## Matt Vicki
+Bucket 15: # Enzo
+Bucket 16: ### Caroline Rebekah Jo
+Bucket 20: # Stefan
+Longest chain: 4
+
+After adding 2 I still got buckets 23.
+Adding 4 new still 23.
+Adding 3 more making total 7 now have buckets of 47!
+
+After adding a total of 7 new peoples the buckets increased from 23 to 47 and changed the load factor from 0.782609 to 0.531915.
+If I had to guess what happened Id say that the more names that were added the more fuller the table was becoming forcing the program to expand the amount of buckets however it
+did lower the load factor time which would make me think that the program itself "rehased" the entire map to make it bigger for a faster intake of the names and thus making a quicker load factor?
