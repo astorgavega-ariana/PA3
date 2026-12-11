@@ -99,7 +99,7 @@ bool Network::load(const std::string& fileName) {
             std::string bio;
             splitFirst(rest, name, bio);
             if (indexOf(name) != -1) {
-                std::cout<< " Error: "<< name << " is listed twice. "<<std::endl;
+                std::cout<< "Error: "<< name << " is listed twice."<<std::endl;
                 return false;
             }
             int vertex = graph_.addVertex();
@@ -115,22 +115,22 @@ bool Network::load(const std::string& fileName) {
             splitFirst(remaining, secondName, extra);
             int first = indexOf(firstName);
             if (first == -1) {
-                std::cout<< " Error: "<< firstName<< " is not in the network."<<std::endl;
+                std::cout<< "Error: "<< firstName<< " is not in the network."<<std::endl;
                 return false;
             }
             int second = indexOf(secondName);
             if (second == -1) {
-                std::cout<<" Error: "<< secondName<< " is not in the network."<<std::endl;
+                std::cout<<"Error: "<< secondName<< " is not in the network."<<std::endl;
                 return false;
             }
             if (!extra.empty() || first == second || graph_.hasEdge(first, second)) {
-                std::cout<< " Error: bad friendship "<< firstName << " "<< secondName <<std::endl;
+                std::cout<< "Error: bad friendship "<< firstName << " "<< secondName <<std::endl;
                 return false;
             }
             graph_.addEdge(first, second);
         }
         else {
-            std::cout<< "Error: unknown line "<< line << std::endl;
+            std::cout<< "Error: unknown line: "<< line << std::endl;
             return false;
         }
     }
@@ -185,12 +185,12 @@ void Network::bfs(int start, int* parent, int* dist) const {
 void Network::degreesOfSeparation(const std::string& a, const std::string& b) const {
     int start = indexOf(a);
     if (start == -1){
-        std::cout<< "Error: "<< a<< "is not in the network."<<std::endl;
+        std::cout<< "Error: "<< a << " is not in the network."<<std::endl;
         return;
     }
     int end = indexOf(b);
     if (end == -1) {
-        std::cout << "Error: "<< b<< "is not in the network."<<std::endl;
+        std::cout << "Error: "<< b<< " is not in the network."<<std::endl;
         return;
     }
     if (start == end) {
@@ -211,8 +211,8 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
             path[length] = current;
             length++;
         }
-        std::cout<<"Degrees of seperation: "<< dist[end] <<std::endl;
-        std::cout<<"Path: "<<path<<std::endl;
+        std::cout<<"Degrees of separation: "<< dist[end] <<std::endl;
+       std::cout<< "Path: ";
         for (int i = length - 1; i >= 0; i--) {
             if (i < length - 1) {
                 std::cout<< " -> ";
@@ -261,16 +261,16 @@ void Network::suggestFriends(const std::string& name) const {
         }
         friendNode = friendNode->next;
     }
-    std::cout<<"Friend suggestions for  "<<name<< ":" <<std::endl;
+    std::cout<<"Friend suggestions for "<<name<< ":" <<std::endl;
     bool found = false;
     for (int i = 0; i < n; i++) {
         if (mutual[i] > 0) {
-            std::cout<< people_[i]->getName()<< " ("<< mutual[i]<< " mutual)"<<std::endl;
+            std::cout<<"  "<< people_[i]->getName()<< " ("<< mutual[i]<< " mutual)"<<std::endl;
             found = true;
         }
     }
     if (!found) {
-        std::cout<< "(none)" <<std::endl;
+        std::cout<< "  (none)" <<std::endl;
     }
     delete[] mutual;
 }
@@ -314,7 +314,7 @@ void Network::friendGroups() const {
         }
     }
     std::cout<<"Friend groups: "<<count<<std::endl;
-    for (int g = 0; g < n; g++) {
+    for (int g = 1; g <= count; g++) {
         int size = 0;
         for (int i = 0; i < n; i++) {
             if (group[i] == g) {
@@ -322,14 +322,14 @@ void Network::friendGroups() const {
             }
 
         }
-        std::cout<<"Group: "<< " (" << size<< "): "<<std::endl;
+        std::cout<<"Group "<<g<< " (" << size << "): ";
         bool first = true;
         for (int i = 0; i < n; i++) {
             if (group[i] == g) {
                 if (!first) {
                     std::cout<<", ";
                 }
-                std::cout << people_[i]->getName()<<std::endl;
+                std::cout << people_[i]->getName();
                 first = false;
             }
         }

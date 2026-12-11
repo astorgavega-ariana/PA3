@@ -1,1 +1,38 @@
-PERSON Me Replace this file with YOUR network. See Section 10 of the assignment.
+PERSON Elena Vampire who always protects her friends
+PERSON Stefan Former vampire trying to live by a moral code
+PERSON Damon Sarcastic vampire with a soft side
+PERSON Bonnie Powerful witch and very loyal best friend
+PERSON Caroline Responsibly organized vampire who loves helping others
+PERSON Matt Human and most dependable Mystic falls sheriff
+PERSON Tyler Werewolf who protects the ones he loves (at least tries to)
+PERSON Alaric History teacher and super cool secrect supernatural hunter
+PERSON Jeremy Elena's younger brother who can see supernatural spirits
+PERSON Vicki Free-spirited vampire with a rebellious spirit
+PERSON Klaus Original ruthless hybrid vampire
+PERSON Rebekah Original vampire who wants a normal life
+PERSON Elijah Original vampire known for his honor
+PERSON Katherine Clever vampire who ALWAYS has an escape plan (Also elena's dopplerganger)
+PERSON Kai Dangerous siphoner with a "sense" of "humor"
+PERSON Jo Doctor and powerful Gemini witch
+PERSON Enzo Loyal vampire searching for a family
+PERSON Lexi Stefan's best friend and supportive vampire
+
+FRIENDS Elena Stefan
+FRIENDS Elena Damon
+FRIENDS Elena Bonnie
+FRIENDS Elena Matt
+FRIENDS Bonnie Caroline
+FRIENDS Caroline Matt
+FRIENDS Matt Tyler
+FRIENDS Tyler Alaric
+FRIENDS Alaric Jeremy
+FRIENDS Jeremy Vicki
+
+FRIENDS Klaus Rebekah
+FRIENDS Klaus Elijah
+FRIENDS Rebekah Elijah
+FRIENDS Elijah Katherine
+FRIENDS Katherine Kai
+FRIENDS Kai Jo
+FRIENDS Jo Enzo
+FRIENDS Enzo Lexi
